@@ -1,0 +1,66 @@
+.shop-panel.loom-product-dialog {
+  width:min(57rem,calc(100vw - 2rem));
+  color:#302d26;
+  background:#faf8f2;
+  border:1px solid #c8c1af;
+  border-top:3px solid #8c5849;
+}
+.loom-product-dialog[open] {animation:loom-arrive .23s ease-out both;}
+.loom-product-dialog::backdrop {background:#16242097;}
+.loom-product-dialog .shop-body {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(17rem,.95fr);
+  gap:0 clamp(1.1rem,3vw,2.25rem);
+  padding:clamp(1rem,3vw,2rem);
+}
+.loom-product-dialog .shop-masthead,.loom-product-dialog h2 {grid-column:1/-1;}
+.loom-product-dialog .shop-masthead {
+  margin:0;
+  color:#855343;
+  font:600 .76rem/1.3 system-ui,sans-serif;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.loom-product-dialog h2 {font:normal clamp(2rem,4vw,3rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:.1rem 0 1rem;}
+.loom-gallery {
+  align-self:start;
+  padding:.7rem;
+  background:radial-gradient(ellipse at 45% 35%,#fffdf8 0,#eee8db 65%,#dfd6c5 100%);
+  border:1px solid #d8cebd;
+  border-radius:.55rem;
+}
+.loom-gallery-modes {display:flex;gap:.2rem;justify-content:center;}
+.loom-gallery-modes button,.loom-turn-help button,.loom-stage-controls button {
+  color:#3f4137;
+  background:transparent;
+  font:600 .8rem/1.2 system-ui,sans-serif;
+  min-height:40px;
+  border-radius:.35rem;
+}
+.loom-gallery-modes button {padding:.5rem .9rem;border-bottom:2px solid transparent;}
+.loom-gallery-modes button[aria-pressed="true"] {border-bottom-color:#84644d;background:#faf8f0;}
+.loom-stage {height:clamp(12rem,38svh,22rem);cursor:grab;touch-action:none;}
+.loom-stage:active {cursor:grabbing;}
+.loom-stage-controls {display:flex;align-items:center;justify-content:center;gap:1rem;}
+.loom-stage-controls span {display:flex;align-items:center;justify-content:center;gap:.4rem;min-width:4.5rem;font:600 .91rem/1.2 system-ui,sans-serif;}
+.loom-stage-controls i {width:.84rem;height:.84rem;border-radius:50%;border:1px solid #27291b44;}
+.loom-stage-controls button {font-size:1.05rem;width:42px;border:1px solid #b4aa97;background:#f8f4ea;}
+.loom-turn-help {display:flex;align-items:center;justify-content:space-between;margin:.55rem .4rem 0;border-top:1px solid #c9beac;color:#625e51;font-size:.8rem;}
+.loom-turn-help button {text-decoration:underline;text-underline-offset:.22rem;}
+.loom-gallery .fitting-frame {margin:.6rem 0 0;}
+.loom-product-info {min-width:0;}
+.loom-product-info > p:first-child {margin:0;color:#514a3f;font-size:.97rem;line-height:1.5;}
+.loom-product-info .loom-specs {display:block;margin:1rem 0;padding:0;border:0;font-size:.85rem;}
+.loom-specs div {display:grid;grid-template-columns:6.2rem 1fr;gap:.45rem;padding:.4rem 0;border-bottom:1px solid #ded9cc;}
+.loom-specs dt {font-weight:600;color:#5a554a;}
+.loom-specs dd {margin:0;}
+.loom-product-info .shop-size-picker legend {min-width:3.2rem;}
+.loom-product-info .shop-purchase {margin-top:1rem;}
+.loom-product-info .shop-status:empty {display:none;}
+@keyframes loom-arrive {from{opacity:0;transform:translateY(.65rem);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:700px){
+  .loom-product-dialog .shop-body {grid-template-columns:minmax(0,1fr);gap:0;}
+  .loom-product-info {padding-top:1rem;}
+  .loom-stage {height:clamp(11rem,31svh,17rem);}
+}
+@media(prefers-reduced-motion:reduce){.loom-product-dialog[open]{animation:none;}}

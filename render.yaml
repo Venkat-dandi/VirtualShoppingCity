@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: virtual-city-server
+    runtime: node
+    plan: free
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci
+    startCommand: npm run start:render
+    healthCheckPath: /
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: CITY_ORIGIN
+        value: "https://venkat-shopping-city.netlify.app,https://venkat-shopping-city.venkatldandi.workers.dev"
+      - key: CITY_CINEMA_HOST_CODE
+        sync: false

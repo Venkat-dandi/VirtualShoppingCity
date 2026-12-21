@@ -1,0 +1,19 @@
+.bow-range,.bow-world{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none}
+.bow-range{color:#fff6db;text-align:center;background:#ffedcc;font:600 clamp(12px,1.1vw,16px)/1.4 'Segoe UI',sans-serif}
+.bow-world,.bow-world canvas{cursor:crosshair}
+.bow-range header,.bow-range aside,.bow-range footer,.bow-range section{position:absolute;pointer-events:none;color:inherit;border:0}
+.bow-range header{inset:0 0 auto;background:linear-gradient(#112d32e0,transparent);padding:1em 2vw 3em;gap:4px}
+.bow-range strong{font:italic 1.75em Georgia,serif}
+.bow-range b{font-size:1.35em;color:#ffda88}
+.bow-range button{pointer-events:auto;background:#ffdb8a;color:#0d3332;border-radius:2em;padding:.72em 1.25em;font-weight:bold}
+.bow-range button:hover{background:#fff4bf}
+.bow-range aside,.bow-range footer,.bow-range section{left:50%;transform:translateX(-50%);background:#0d292bed;padding:.75em 1.5em;border-radius:1em;width:max-content;max-width:96%}
+.bow-range aside{top:5em;border-radius:3em}
+.bow-range footer{display:block;bottom:3%;letter-spacing:.025em}
+.bow-range footer[hidden]{display:none}
+.bow-range footer div{background:#ffffff38;border-radius:6px;margin:0 auto .7em;height:5px;overflow:hidden}
+.bow-range footer i{display:block;transform:scaleX(0);transform-origin:left;height:100%;background:linear-gradient(to right,#44eabd,#ffdf88)}
+.bow-range section{top:50%;transform:translate(-50%,-50%);padding:2.5em 4em;pointer-events:auto}
+.bow-range h2{font-size:3em;color:#ffdb8a}
+.bow-range p{color:inherit;margin:.5em 0 1.5em}
+@media(max-height:500px){.bow-range aside{top:4em;padding:.3em 1em}}

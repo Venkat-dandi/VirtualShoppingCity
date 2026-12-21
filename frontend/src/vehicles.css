@@ -1,0 +1,14 @@
+.vehicle-controls { pointer-events:auto; display:grid; gap:.4rem; background:#143f39f5; color:#fff5dd; padding:.55rem .75rem; border-radius:.65rem; border-left:3px solid #e2ae64; box-shadow:0 3px 14px #173b3026; }
+.vehicle-dash,.vehicle-doors { display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; }
+.vehicle-dash strong { font-family:Georgia,serif; font-size:1.05rem; }
+.vehicle-dash span,.vehicle-doors span {font-size:.8rem;font-variant-numeric:tabular-nums;}
+.vehicle-stop-hint {color:#ffdda1;font-size:.85rem;}
+.vehicle-doors button { background:#f8efdb; color:#204f42; padding:.35rem .6rem; min-height:36px; border-radius:.4rem; font:inherit; font-size:.85rem; }
+.vehicle-doors kbd { font-weight:700; margin-right:.25rem; }
+.vehicle-controls.boosting {border-left-color:#6ff1ff;}
+.vehicle-controls.boosting .nitro-control {background:#b6f7ff;color:#173d57;box-shadow:0 0 10px #6fe8ff66;}
+.vehicle-doors button:disabled {opacity:.55;}
+@media (pointer:coarse) {.vehicle-doors button {min-height:44px;}}
+@media (min-width:701px) and (max-width:1150px) {.game-controls:has(.vehicle-controls) .instructions {display:none;}}
+.vehicle-riding .online-trigger,.vehicle-riding .cart-trigger,.vehicle-riding .outing-list,.vehicle-riding .move-pad:empty {display:none;}
+.game-controls:has(.vehicle-controls) .game-actions {margin-left:auto;}

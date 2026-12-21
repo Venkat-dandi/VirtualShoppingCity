@@ -1,0 +1,101 @@
+.gesture-hud {
+  position: relative;
+  pointer-events: auto;
+  color: #fff8e9;
+}
+.gesture-hud:has(.gesture-trigger[aria-expanded=true]) { z-index: 4; }
+.gesture-hud .gesture-trigger, .gesture-palette {
+  color: inherit;
+  background: rgba(12, 43, 39, .9);
+  border: 1px solid #ffffff45;
+  box-shadow: 0 4px 14px #061d2040, inset 0 1px #ffffff12;
+  backdrop-filter: blur(12px);
+}
+.gesture-hud .gesture-trigger {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  transition: background .15s, color .15s;
+}
+.gesture-trigger:hover, .gesture-trigger[aria-expanded=true] {
+  background: #214e45;
+  color: #ffda91;
+}
+.gesture-palette {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  width: 208px;
+  border-radius: 22px;
+  padding: 9px;
+  transform-origin: bottom right;
+  animation: gesture-open .16s ease-out;
+}
+.gesture-row, .gesture-palette .avatar-picker {
+  display: flex;
+  gap: 4px;
+}
+.gesture-row button, .gesture-palette .avatar-picker button {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 22px;
+  color: inherit;
+  background: transparent;
+}
+.gesture-row button:is(:hover,:focus-visible),
+.gesture-palette .avatar-picker button:hover { background: #ffffff1c; }
+.gesture-row span {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 15px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 12px;
+  background: #102e29;
+  color: #fff7e8;
+  padding: 5px 9px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.gesture-row button:last-child span { right: 0; left: auto; transform: none; }
+.gesture-row button:is(:hover,:focus-visible) span { display: block; }
+.gesture-palette .avatar-picker {
+  margin: 7px 0 0;
+  padding: 7px 0 0;
+  border: 0;
+  border-top: 1px solid #ffffff30;
+  font-size: .85rem;
+}
+.gesture-palette .avatar-picker legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.gesture-palette .avatar-picker button[aria-pressed=true] {
+  color: #102e29;
+  background: #ffda91;
+  font-weight: 650;
+}
+@keyframes gesture-open {
+  from { opacity: 0; transform: translateY(5px) scale(.95); }
+}
+@media (max-width:700px) {
+  .gesture-hud .gesture-trigger { width:44px; height:44px; }
+}
+@media (max-height:430px) and (min-width:540px) {
+  .gesture-palette { right:calc(100% + 10px); bottom:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .gesture-palette { animation:none; }
+  .gesture-hud .gesture-trigger { transition:none; }
+}

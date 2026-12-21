@@ -1,0 +1,36 @@
+.online-trigger{position:absolute;right:clamp(12px,3vw,32px);top:calc(clamp(12px,3vw,32px) + 9.0rem);background:#224d43;color:white;padding:.65rem .85rem;border:1px solid #a8bcb1;border-radius:.65rem;min-height:44px;font-weight:650}
+.shop-panel.catalog-dialog{width:min(59rem,calc(100% - 1.1rem));background:#fcf9f1}
+.catalog-dialog .shop-body{padding:clamp(.8rem,2.6vw,1.65rem)}
+.catalog-dialog h2{font:normal clamp(1.85rem,4vw,2.8rem)/1.05 Georgia,serif;color:#203f33}
+.catalog-toolbar,.merch-options{display:flex;flex-wrap:wrap;gap:.55rem}
+.catalog-toolbar label,.merch-options label{display:grid;gap:.15rem;color:#536757;font:600 .77rem/1.4 system-ui}
+.catalog-toolbar input,.catalog-toolbar select,.merch-options select{min-width:0;max-width:100%;font:inherit;font-size:.91rem;min-height:40px;padding:.35rem .55rem;background:#fffdf7;border:1px solid #a7aea0;border-radius:.45rem;color:#284539}
+.catalog-search{flex:1 1 10rem}
+.shelf-heading{display:flex;justify-content:space-between;margin:.9rem 0 .55rem;color:#536757;font-size:.85rem}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10.9rem),1fr));gap:.78rem}
+.merch-card{display:flex;flex-direction:column;border:1px solid #d6d1bd;border-radius:.77rem;overflow:hidden;background:#fffdf7;min-width:0}
+.merch-picture{width:100%;position:relative;padding:0;display:block;background:#f1ebdf}
+.merch-picture img{width:100%;display:block;aspect-ratio:1.18;object-fit:cover}
+.merch-copy{padding:.68rem;display:flex;flex:1;flex-direction:column;align-items:stretch;gap:.2rem}
+.merch-copy small,.merch-unit{font-size:.78rem;color:#54645b}
+.merch-copy h3{margin:0;font:600 1.05rem/1.2 Georgia,serif;color:#233f34}
+.merch-options{margin:.3rem 0}.merch-options select{font-size:.8rem;padding:.1rem;min-height:32px}
+.merch-fit{background:transparent;color:#345c4d;text-decoration:underline;text-align:left;font-size:.78rem;min-height:38px}
+.merch-buy{display:flex;justify-content:space-between;align-items:center;gap:.25rem;margin-top:auto;padding-top:.45rem}
+.merch-buy button,.catalog-checkout button,.load-merch{background:#285646;color:white;border-radius:.45rem;min-height:40px;padding:.4rem .65rem;font-weight:650}
+.packed-count{position:absolute;bottom:.38rem;right:.35rem;padding:.2rem .45rem;color:#fff;background:#315643;border-radius:1rem;font-size:.72rem;animation:shelf-pack .45s ease-out}
+@keyframes shelf-pack{from{transform:translateY(6px) scale(.8)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.packed-count{animation:none}}
+.online-studios{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.65rem 0 1rem}
+.online-studios button{display:flex;align-items:center;gap:.7rem;text-align:left;border-radius:.65rem;overflow:hidden;background:#e5e9da;color:#244337;padding:0 .55rem 0 0;border:1px solid #cbd2bd}
+.online-studios button:nth-child(2){background:#efe0ca}
+.online-studios button[aria-pressed=true]{outline:2px solid #35624e;outline-offset:-2px}
+.online-studios img{width:30%;max-width:5.8rem;aspect-ratio:1;object-fit:cover}
+.online-studios strong,.online-studios small{display:block}.online-studios small{font-size:.73rem}.online-studios strong{font:600 1.1rem Georgia,serif;margin:.15rem 0}
+.catalog-checkout{position:sticky;bottom:-1px;display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:.9rem 0 0;padding:.6rem .7rem;border-radius:.6rem;background:#e6ebde;border:1px solid #c5ceba;font-size:.86rem;color:#284436}
+.load-merch{display:block;margin:1rem auto}.catalog-detail-image{display:block;width:min(100%,16rem);margin:.4rem auto;border-radius:.7rem}
+.order-thumbnail{width:3.3rem;height:3.3rem;object-fit:cover;border-radius:.45rem;align-self:center}
+.shop-line-top:has(.order-thumbnail)>div{flex:1}
+@media(max-width:500px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.merch-copy{padding:.48rem}.catalog-toolbar label{flex:auto}.catalog-toolbar .catalog-search{flex-basis:100%}.online-studios img{display:none}.online-studios button{padding:.5rem}.catalog-checkout span{max-width:47%}.online-trigger{top:calc(clamp(12px,3vw,32px) + 9.5rem)}}
+@media(max-height:480px){.online-trigger{top:auto;bottom:4.9rem}}
+

@@ -1,0 +1,12 @@
+.avatar-actions .avatar-picker {
+  border: 0;
+  border-top: 1px solid #c6cbbb;
+  margin: .25rem 0 0;
+  padding: .15rem .25rem .25rem;
+  display: flex;
+  gap: .25rem;
+}
+.avatar-picker legend { padding: 0 .25rem; font-size: .8rem; }
+.avatar-actions .avatar-picker button { flex: 1; justify-content: center; }
+.avatar-picker button[aria-pressed=true] { color: #fff; background: #265648; }
+.avatar-actions[open] > div { max-height: min(70svh, 22rem); overflow-y: auto; }

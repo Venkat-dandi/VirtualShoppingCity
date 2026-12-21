@@ -1,0 +1,30 @@
+{
+  "name": "alder-ash-walkthrough",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server/start.mjs",
+    "dev": "vite",
+    "dev:https": "node scripts/dev-https.mjs",
+    "build": "vite build",
+    "test": "node --test --test-isolation=none",
+    "build:netlify": "node scripts/package-city.mjs --netlify",
+    "start:render": "node scripts/render-city.mjs",
+    "check:deployment": "node scripts/check-deployment.mjs",
+    "package:city": "node scripts/package-city.mjs --release",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.2",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/rapier": "^2.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "vite": "^7.2.0"
+  }
+}

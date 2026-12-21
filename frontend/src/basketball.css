@@ -1,0 +1,16 @@
+.game.hoops-playing > :not(.world):not(.hoops-hud) {display:none}
+.hoops-hud,.hoops-aim {position:absolute;inset:0;touch-action:none;}
+.hoops-hud {z-index:4;color:#fff4dc;}
+.hoops-aim {cursor:crosshair;outline-offset:-4px;}
+.hoops-score,.hoops-shot-guide {position:absolute;display:grid;gap:.25rem;background:#173d36f5;padding:.7rem 1rem;border-radius:.6rem;pointer-events:none;box-shadow:0 3px 12px #13282233;}
+.hoops-score {top:1rem;left:1rem;border-left:4px solid #e59a58;}
+.hoops-score strong {font-family:Georgia,serif;font-size:1.22rem;}
+.hoops-score span {font-variant-numeric:tabular-nums;}
+.hoops-score button,.hoops-score select {pointer-events:auto;min-height:28px;color:#173d36;background:#fff6e7;border:0;border-radius:.35rem;padding:.24rem .45rem;}
+.hoops-score label,.hoops-score button {font-size:.78rem;}
+.hoops-score label {pointer-events:auto;}
+.hoops-exit {position:absolute;top:1rem;right:1rem;background:#fff6e7;color:#173d36;border-radius:.55rem;padding:.65rem .85rem;min-height:44px;}
+.hoops-exit kbd {margin-left:.3rem;}
+.hoops-shot-guide {bottom:max(1rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;}
+.hoops-shot-guide span {font-size:.86rem;}
+.hoops-shot-guide progress {width:100%;height:.4rem;accent-color:#edac63;}

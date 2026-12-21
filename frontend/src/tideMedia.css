@@ -1,0 +1,14 @@
+.tide-media{position:absolute;z-index:9;top:clamp(90px,15vh,128px);right:max(22px,3vw);color:#d6fff7;font:600 14px/1.4 system-ui}
+.tide-media .tide-disc,.tide-media .tide-back{display:grid;place-items:center;border-radius:24px;height:44px;min-width:44px;border:1px solid #7be9dd7a;background:#071e29e8;color:inherit;cursor:pointer}
+.tide-media .tide-back{position:absolute;right:52px;top:0;width:max-content;padding:0 14px}
+.tide-media .cinema-panel{top:48px;bottom:auto;right:0;max-height:calc(80dvh - 80px);overflow:auto;padding:16px;color:#f3fcff;background:#081e29f7;border:1px solid #75e6db70;border-radius:18px;box-shadow:0 14px 42px #0006;box-sizing:border-box;width:min(345px,90vw)}
+.tide-media .cinema-panel[hidden]{display:none}
+.tide-media .cinema-panel header{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#80ecde;border-color:#358c8c;margin-bottom:9px}
+.tide-media .cinema-panel :is(input,button,textarea,select){background:#153642;color:#fff;border:1px solid #50838c;border-radius:10px;padding:7px;font:inherit;accent-color:#7bf5df;max-width:100%;box-sizing:border-box}
+.tide-media .cinema-panel button[aria-pressed=true],.tide-media .cinema-panel button:hover,.tide-media .tide-disc[aria-expanded=true]{background:#8df3e6;color:#0a2836;cursor:pointer}
+.tide-media .cinema-panel header button{flex:auto}
+.tide-media .cinema-panel header button:only-of-type{flex:none;width:34px}
+.tide-media label{margin:8px 0}
+.tide-media summary{color:#ffd18e}
+.tide-media [role=status]{color:#ffc684}
+.game:has(.tide-back) :is(.street-map,.game-controls){visibility:hidden}

@@ -1,0 +1,9 @@
+.challenge-board{position:fixed;left:14px;top:28%;pointer-events:auto;z-index:8;width:max-content;max-width:min(255px,75vw);font:600 13px/1.5 system-ui;color:#edfbff;text-align:left}
+.challenge-board.bow{top:15%}
+.challenge-board>div{background:#091d2af5;padding:10px;border-radius:14px;max-height:50vh;overflow:auto;overflow-wrap:anywhere}
+.challenge-board :is(input,button,select){border:1px solid #80fff646;font:inherit;background:#123642;color:#fff;padding:7px 10px;cursor:pointer;border-radius:12px;margin:2px}
+.challenge-board input{width:57%;cursor:text}
+.challenge-board input::placeholder{color:#c3dfe4}
+.challenge-board button:hover{background:#147468}
+.challenge-board small{display:block;color:#85ece2;padding:4px}
+.challenge-board small[role=alert]{color:#ffd794}

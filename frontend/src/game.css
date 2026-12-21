@@ -1,0 +1,97 @@
+﻿main.game { position:relative; display:block; height:100svh; min-height:0; overflow:hidden; background:#b8d3e0; }
+.world { position:absolute; inset:0; touch-action:none; cursor:grab; }
+.world:active { cursor:grabbing; }
+.game-controls {position:absolute;z-index:2;margin:22px;}
+.game-controls { bottom:0; left:0; right:0; display:flex; align-items:flex-end; justify-content:space-between; gap:.65rem; pointer-events:none; }
+.game-controls button {pointer-events:auto;}
+.move-pad {border:1px solid #fffc; border-radius:10px; background:#fff9eef5; color:#25453a; box-shadow:0 3px 14px #203a2b25;}
+.move-pad {display:none;touch-action:none;padding:.25rem;gap:2px;user-select:none;}
+.move-pad button {width:44px;height:44px;font:1.25rem system-ui;border-radius:6px;color:#173e35;background:#f2ebdd;touch-action:none;}
+.move-pad button:active {background:#b6cabe;}
+.fallback {position:absolute;top:45%;width:100%;text-align:center;padding:1rem;}
+.fallback a {color:#184c42;}
+@media(pointer:coarse),(max-width:700px){.move-pad{display:grid;grid-template-columns:repeat(3,44px)}}
+@media (max-width: 500px) {
+  .game-controls .inspect {text-align:left; overflow-wrap:anywhere;}
+}
+.street-map {position:absolute;z-index:2;left:clamp(12px,3vw,32px);top:calc(clamp(12px,3vw,32px) + 5.5rem);color:#21483b;}
+.street-map summary,.directory {background:#fff9eef5;border:1px solid #c1c9b8;border-radius:.55rem;box-shadow:0 3px 14px #203a2b20;}
+.street-map summary {width:max-content;min-height:44px;padding:.45rem .75rem;cursor:pointer;font-weight:600;font-size:.9rem;}
+.street-map .directory {width:min(14rem,72vw);margin-top:.3rem;padding:.65rem;}
+.directory svg {display:block;width:100%;max-height:24svh;border-radius:.3rem;}
+.directory ol {margin:.4rem 0 0;padding-left:1.65rem;line-height:1.45;font-size:.9rem;}
+
+
+.game-sr-only, .game-guide-link:not(:focus) {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+.game-guide-link:focus {
+  position:absolute; z-index:5; left:50%; top:.5rem; transform:translateX(-50%);
+  padding:.6rem .9rem; border-radius:.4rem; color:white; background:#173e35;
+}
+.game :is(.world, summary, button, a):focus-visible {
+  outline:3px solid #fff9df; outline-offset:2px; box-shadow:0 0 0 5px #18483b;
+}
+.game .world:focus-visible { outline-offset:-5px; }
+.street-map .directory { width:min(18rem,78vw); }
+.street-map .map-tabs { display:flex; gap:.25rem; margin-bottom:.45rem; }
+.map-tabs button,.map-clear,.map-places button { cursor:pointer; border-radius:.35rem; padding:.35rem .55rem; background:#ebe6d8; color:#23463b; }
+.map-tabs button[aria-pressed="true"] { background:#255347; color:#fff; }
+.directory #map-directions,.directory .map-places small { display:block; font-size:.78rem; line-height:1.35; }
+.directory .map-places li { margin:.4rem 0; }
+.map-places button { font-weight:650; margin-bottom:.15rem; }
+.city-waypoint { color:#ffe3a8; font-size:.8rem; }
+.city-waypoint span { white-space:nowrap; }
+@media(max-width:500px) { .city-waypoint { max-width:39vw; } }
+.game-actions { margin-left:auto; display:flex; align-items:flex-end; gap:.5rem; }
+/* Keep the right-hand controls above the hosting badge, including on narrow screens. */
+body[data-netlify] .game-actions {
+  margin-bottom: calc(68px - 22px);
+}
+.touch-run { display:none; }
+.game-controls { bottom:env(safe-area-inset-bottom,0px); }
+.street-map .directory {
+  max-height:min(55svh,calc(100svh - 14rem)); overflow:auto; overscroll-behavior:contain;
+}
+@media(pointer:coarse),(max-width:700px) {
+  .game-actions { min-width:0; flex-direction:column; align-items:flex-end; }
+  .touch-run {
+    display:block; min-width:54px; min-height:44px; border:1px solid #acb7a8;
+    border-radius:.55rem; color:#193c34; background:#fff9ee; font-weight:600;
+    user-select:none; touch-action:none;
+  }
+  .touch-run:active { background:#b6cabe; }
+  .game-controls .inspect kbd { display:none; }
+}
+@media(max-height:480px) and (min-aspect-ratio:3/2) {
+  .street-map { top:clamp(12px,3vw,32px); left:12.25rem; }
+  .street-map .directory { max-height:calc(100svh - 6.5rem); }
+}
+
+.action-feedback:not(:empty){position:absolute;left:50%;bottom:23%;transform:translateX(-50%);background:#234a3e;color:white;border-radius:1rem;padding:.4rem .85rem;pointer-events:none;max-width:70vw;text-align:center}
+
+.night-market-note {position:absolute;left:clamp(12px,3vw,32px);top:calc(clamp(12px,3vw,32px) + 12.3rem);max-width:45vw;background:#463345;color:#ffe3a4;border:1px solid #dfb778;border-radius:.55rem;padding:.45rem .65rem;font-size:.82rem;pointer-events:none}
+.street-map[open] ~ .night-market-note {visibility:hidden}
+
+@media (max-height:480px) {.night-market-note{display:none}}
+
+.game-controls.on-wheel {display:none}
+.wheel-bar {
+  position:absolute;z-index:4;bottom:calc(28px + env(safe-area-inset-bottom,0px));
+  left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;
+  padding:8px 10px 8px 18px;background:#102e2ef5;color:#ffefd0;
+  box-shadow:0 6px 24px #10242352;border:1px solid #ffcd8080;border-radius:26px;
+  font-size:13px;white-space:nowrap;
+}
+.wheel-bar strong {display:block;color:white;font-size:16px;margin-right:8px}
+.wheel-bar button {min-height:44px;border-radius:22px;padding:0 14px;background:#ffcf75;color:#163131;font-weight:bold;cursor:pointer}
+.wheel-bar button:last-child:not(:first-of-type) {background:#fbf6e9}
+.wheel-bar kbd {font:inherit;border:1px solid #153a3d55;border-radius:5px;padding:1px 4px}
+body[data-netlify] .game .game-actions {margin-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+@media(max-width:1080px),(pointer:coarse){
+  .wheel-bar {bottom:calc(100px + env(safe-area-inset-bottom,0px));padding:7px 8px 7px 12px;gap:5px}
+  .wheel-bar button {padding:0 10px}
+  .wheel-bar kbd {display:none}
+  .wheel-bar[data-view=near] {bottom:auto;top:44%}
+}

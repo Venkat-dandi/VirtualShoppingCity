@@ -1,0 +1,18 @@
+.game:has(.pulse-hud) .street-map,.city-hud-layer:has(.pulse-hud:not([data-mode=walk]))>:not(.pulse-hud){visibility:hidden}
+.game .pulse-hud{z-index:12}
+.game:has(.pulse-menu) .world{pointer-events:none}
+.pulse-hud .tide-pad{pointer-events:auto}
+.pulse-hud .pulse-menu{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-height:94%;overflow:auto;box-shadow:0 0 0 100vw #01091673,0 0 50px #12f2d422}
+.pulse-hud .pulse-car{min-height:26px;width:26px;border:2px solid transparent;border-radius:50%;padding:0}
+.pulse-hud .pulse-car[aria-pressed=true]{border-color:white;outline:2px solid white;outline-offset:2px;opacity:1}
+.pulse-hud button,.pulse-pad{touch-action:none;user-select:none}
+.pulse-pad{position:absolute;inset:0;cursor:crosshair;pointer-events:auto}
+.pulse-hud meter{accent-color:#4cf3ca}
+.pulse-hud .tide-top{top:1.5%;text-align:center}
+.pulse-hud .tide-foot{bottom:2%;gap:4px}
+.pulse-hud .tide-pad{gap:5px;padding:7px 12px}
+@media(max-height:620px){.pulse-hud .tide-top,.pulse-hud .tide-pad{gap:2px;padding:3px 8px;font-size:11px}.pulse-hud strong{font-size:13px}.pulse-hud .tide-pad small{display:none}}
+
+.hockey-mouse{position:absolute;top:12px;left:12px;background:#092627e6;color:#f6f5ea;border-radius:16px;padding:7px 12px;pointer-events:none}
+
+.pulse-hud:has(.hockey-mouse) .pulse-pad{cursor:default}

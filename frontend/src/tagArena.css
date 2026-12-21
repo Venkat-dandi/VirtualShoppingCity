@@ -1,0 +1,138 @@
+.tag-arena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #eff9ff;
+  background: #0a1023;
+  font: 600 14px/1.2 system-ui,sans-serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  --tag-aqua: #54fff0;
+  --tag-edge: clamp(12px,2.2vmin,32px);
+}
+.tag-arena .tag-surface, .tag-arena .tag-overlay {
+  position: absolute;
+  inset: 0;
+  cursor: none;
+}
+.tag-arena .tag-overlay {
+  pointer-events: none;
+  background: linear-gradient(#040b1ace,transparent 22%, transparent 78%, #050a18e0);
+  text-shadow: 0 1px 5px #040a1a;
+  transition: box-shadow .1s;
+}
+.tag-arena .tag-damage {box-shadow: inset 0 0 12vmin #f42864c9;}
+.tag-arena small {
+  display: block;
+  color: var(--tag-aqua);
+  font: 800 11px/1.7 system-ui,sans-serif;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.tag-mode,.tag-points,.tag-vitals,.tag-clock,.tag-arena .tag-exit,.tag-help,
+.tag-reticle,.tag-message,.tag-bonus,.tag-wait {position:absolute;}
+.tag-mode,.tag-points,.tag-clock {top:var(--tag-edge);}
+.tag-mode,.tag-vitals,.tag-arena .tag-exit {left:var(--tag-edge);}
+.tag-points {right:var(--tag-edge); text-align:right; font-size:22px;}
+.tag-points span {margin-left:4px; color:#ffda7b;}
+.tag-clock,.tag-message,.tag-help,.tag-reticle,.tag-bonus,.tag-wait {
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+}
+.tag-clock {
+  font-size:clamp(20px,3.8vmin,40px);
+  letter-spacing:.04em;
+  padding:4px 26px 8px;
+  border-bottom:2px solid var(--tag-aqua);
+  background:#09152bc9;
+  clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);
+}
+.tag-vitals {bottom:calc(var(--tag-edge) + 58px);}
+.tag-vitals div {
+  margin-top:4px;
+  height:10px;
+  background:#080b1d;
+  width:clamp(104px,16vw,220px);
+  transform:skew(-14deg);
+}
+.tag-vitals i {display:block; height:100%; transition:width .12s;}
+.tag-arena .tag-exit {
+  bottom:var(--tag-edge);
+  border:1px solid #a3dcf55e;
+  border-radius:20px;
+  color:#eff9ff;
+  background:#08162ae6;
+  padding:10px 16px;
+  cursor:pointer;
+  font:inherit;
+}
+.tag-arena .tag-exit:hover {color:var(--tag-aqua); border-color:currentColor;}
+.tag-help {
+  bottom:calc(var(--tag-edge) + 6px);
+  font-size:13px;
+  width:min(60%,720px);
+  line-height:1.65;
+}
+.tag-help b,.tag-you {color:var(--tag-aqua);}
+.tag-message,.tag-reticle {top:50%;transform:translate(-50%,-50%);}
+.tag-message {
+  width:min(90%,400px);
+  box-sizing:border-box;
+  padding:20px;
+  background:#091126f5;
+  border:1px solid #7a92b977;
+  border-top:3px solid var(--tag-aqua);
+  border-radius:10px;
+  font-size:18px;
+}
+.tag-message strong {display:block;font-size:26px; margin-bottom:12px;}
+.tag-message p {font-size:14px;margin:10px 0 0;color:#cae8f8;}
+.tag-bearing {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:18vmin;
+  aspect-ratio:1;
+  border-radius:50%;
+  border-top:5px solid #ff457d;
+  clip-path:polygon(50% 50%,16% 0,84% 0);
+}
+.tag-rank {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 50px 50px 54px;
+  text-align:right;
+  font-size:14px;
+  border-bottom:1px solid #8290b32e;
+  padding:min(1vh,7px) 0;
+}
+.tag-rank span:first-child {text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tag-rank:first-of-type {font-size:12px;color:#a5b5d1;}
+.tag-reticle {
+  color:#fff;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:currentColor;
+  filter:drop-shadow(0 0 2px #000);
+}
+.tag-reticle::before,.tag-reticle::after {
+  content:'';
+  inset:1px -12px;
+  position:absolute;
+  background:linear-gradient(to right,currentColor 28%,transparent 28% 72%,currentColor 72%);
+}
+.tag-reticle::after {transform:rotate(90deg);}
+.tag-hit {transform:translate(-50%,-50%) rotate(45deg) scale(1.25);color:#ff739d;}
+.tag-bonus,.tag-wait {padding:7px 16px;border-radius:6px;background:#0a1222da; color:#ffda7b;}
+.tag-bonus {top:57%;}
+.tag-wait {top:20%; color:var(--tag-aqua);}
+@media(max-width:810px) {
+  .tag-help {left:auto; right:var(--tag-edge);width:55%;transform:none;text-align:right;font-size:11px;}
+  .tag-mode {font-size:11px;}
+}
+@media(max-height:460px) {
+  .tag-rank {padding:1px 0;}
+  .tag-message {padding:8px;}
+  .tag-message strong {font-size:18px;margin-bottom:4px;}
+}
